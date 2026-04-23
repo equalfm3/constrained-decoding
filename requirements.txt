@@ -1,0 +1,7 @@
+torch>=2.1.0
+transformers>=4.38.0
+jsonschema>=4.21.0
+lark>=1.1.9
+pydantic>=2.6.0
+numpy>=1.26.0
+pyyaml>=6.0
