@@ -53,22 +53,22 @@ For enum constraints, the valid set narrows further. If a property has `"enum": 
 
 ```mermaid
 stateDiagram-v2
-    [*] --> ObjectStart: emit {
-    ObjectStart --> Key: next required/optional key
-    Key --> Colon: emit :
-    Colon --> StringValue: type = string
-    Colon --> NumberValue: type = number/integer
-    Colon --> BoolValue: type = boolean
-    Colon --> NestedObject: type = object
-    Colon --> ArrayValue: type = array
-    StringValue --> NextField: emit ,
-    NumberValue --> NextField: emit ,
-    BoolValue --> NextField: emit ,
-    NestedObject --> NextField: emit ,
-    ArrayValue --> NextField: emit ,
-    NextField --> Key: more fields
-    NextField --> ObjectEnd: all required done
-    ObjectEnd --> [*]: emit }
+    [*] --> ObjectStart : emit open brace
+    ObjectStart --> Key : next required/optional key
+    Key --> Separator : emit colon
+    Separator --> StringValue : type = string
+    Separator --> NumberValue : type = number/integer
+    Separator --> BoolValue : type = boolean
+    Separator --> NestedObject : type = object
+    Separator --> ArrayValue : type = array
+    StringValue --> NextField : emit comma
+    NumberValue --> NextField : emit comma
+    BoolValue --> NextField : emit comma
+    NestedObject --> NextField : emit comma
+    ArrayValue --> NextField : emit comma
+    NextField --> Key : more fields
+    NextField --> ObjectEnd : all required done
+    ObjectEnd --> [*] : emit close brace
 ```
 
 ### Grammar-Guided Decoding (CFG)
