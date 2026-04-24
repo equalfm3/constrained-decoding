@@ -1,0 +1,65 @@
+# Constrained Decoding Pipeline Configuration
+# Controls generation parameters across all modes
+
+# JSON-mode generation settings
+json_mode:
+  temperature: 0.7
+  max_tokens: 100
+  seed: 42
+  # Schema enforcement strictness
+  strict_required: true
+  allow_additional_properties: false
+
+# Grammar-guided decoding settings
+grammar:
+  temperature: 0.8
+  max_tokens: 50
+  seed: 42
+  # Parser settings
+  max_recursion_depth: 50
+  cache_first_sets: true
+
+# Regex-constrained generation settings
+regex:
+  temperature: 0.5
+  max_length: 100
+  seed: 42
+  # FSM construction
+  lazy_dfa: true
+  max_dfa_states: 10000
+
+# Function calling settings
+function_calling:
+  max_retries: 3
+  retry_delay_ms: 100
+  timeout_ms: 5000
+  # Routing
+  routing_method: "tfidf"
+  top_k: 3
+  # Extraction
+  extraction_strategies:
+    - "json"
+    - "key_value"
+    - "heuristic"
+
+# Evaluation settings
+evaluation:
+  num_samples: 20
+  seed: 42
+  modes:
+    - "json"
+    - "regex"
+    - "function_calling"
+  # Reporting
+  report_format: "text"
+  include_failure_analysis: true
+
+# Default schemas and patterns for quick start
+defaults:
+  json_schema: "schemas/sample_schema.json"
+  grammar: "schemas/sample_grammar.ebnf"
+  regex_patterns:
+    phone: "\\d{3}-\\d{3}-\\d{4}"
+    email: "[a-z]+@[a-z]+\\.[a-z]{2,4}"
+    date: "\\d{4}-\\d{2}-\\d{2}"
+    zip_code: "\\d{5}"

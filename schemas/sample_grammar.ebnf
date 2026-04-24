@@ -1,0 +1,26 @@
+// Simple SQL subset grammar for constrained decoding demo
+// Supports SELECT queries with WHERE clauses, basic operators, and literals
+
+query = select_stmt ;
+
+select_stmt = "SELECT" columns "FROM" table_name where_clause ;
+
+columns = column_name { "," column_name } ;
+
+column_name = "name" | "age" | "id" | "email" | "city" | "salary" | "*" ;
+
+table_name = "users" | "orders" | "products" | "employees" ;
+
+where_clause = "WHERE" condition | ;
+
+condition = column_name operator value ;
+
+operator = "=" | "!=" | ">" | "<" | ">=" | "<=" ;
+
+value = string_literal | number_literal ;
+
+string_literal = "'" identifier "'" ;
+
+identifier = "alice" | "bob" | "charlie" | "active" | "admin" ;
+
+number_literal = "0" | "1" | "10" | "25" | "50" | "100" | "1000" ;

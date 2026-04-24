@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Full name of the person",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "age": {
+      "type": "integer",
+      "description": "Age in years",
+      "minimum": 0,
+      "maximum": 150
+    },
+    "email": {
+      "type": "string",
+      "description": "Email address"
+    },
+    "city": {
+      "type": "string",
+      "description": "City of residence"
+    },
+    "occupation": {
+      "type": "string",
+      "description": "Current job title",
+      "enum": ["Engineer", "Designer", "Manager", "Analyst", "Researcher", "Developer"]
+    },
+    "is_active": {
+      "type": "boolean",
+      "description": "Whether the person is currently active"
+    },
+    "skills": {
+      "type": "array",
+      "description": "List of skills",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 10
+    }
+  },
+  "required": ["name", "age", "email", "occupation"],
+  "additionalProperties": false
+}
